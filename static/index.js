@@ -38,6 +38,7 @@ let activePage;
 let smokeVideo;
 //Smoke Variables
 //smoke values
+let smokeIsVisible = true;
 let darkAmp = 10.0;
 let eVX = 0.0;
 let eVY = 5.0;
@@ -346,11 +347,14 @@ function Swap(targetId) {
             safeAddClass(swapFrom, "fixed");
             safeSetProperty(swapFrom, "top", `-${scrollY}px`);
         }
-
+        activePage = swapTo;
+        if (swapTo.id == "home"){
+            smokeIsVisible = true;
+            requestAnimationFrame(animate);
+        }
         // Complete animation after duration
         setTimeout(() => {
             try {
-                activePage = swapTo;
                 safeSetProperty(body, "overflow", "scroll");
                 safeRemoveClass(swapTo, "fixed");
                 safeAddClass(swapTo, "noT");
@@ -378,8 +382,8 @@ function Swap(targetId) {
                 if (swapFrom.id === "projects" && openedCard) {
                     ForceCloseCard(cardName);
                 }
-                if (swapTo.id == "home"){
-                    requestAnimationFrame(animate);
+                if (swapTo.id != "home"){
+                    smokeIsVisible = false;
                 }
                 inAnim = false;
             } catch (error) {
@@ -613,7 +617,7 @@ function resizeScene() {
 function animate(){
     try{
         let currentTime = performance.now() / 1000;
-        if (activePage != getElementSafely("home")){
+        if (!smokeIsVisible){
             Time.lastTime = 0;
             return;
         }
