@@ -5,7 +5,18 @@
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0 maximum-scale = 1.0 minimum-scale = 1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .section:not(.shown) { display: none; }
+        img, video, canvas { max-width: 100%; }
+        #projects .slider-wrapper:not(.swiper-initialized) .swiper-wrapper {
+            visibility: hidden;
+            animation: reveal-projects-fallback 0s 2.5s forwards;
+        }
+        @keyframes reveal-projects-fallback {
+            to { visibility: visible; }
+        }
+    </style>
     <link href ="{{ url_for('static', filename='css/fontawesome.css') }}" rel = "stylesheet">
     <link href = "{{ url_for('static', filename='css/brands.css') }}" rel = "stylesheet">
     <link href = "{{ url_for('static', filename='css/solid.css') }}" rel = "stylesheet">
@@ -19,21 +30,21 @@
 <body id = "body">
     <nav id = "navbar">
         <span class = navCon>
-            <span class = "navBut activeBut" id = "homeBut" data-target = "home" onclick = "Swap(this.dataset.target)">Home</span>
+            <span class = "navBut{% if active_section == 'home' %} activeBut{% endif %}" id = "homeBut" data-target = "home" onclick = "Swap(this.dataset.target)">Home</span>
         </span>
         <span class = navCon>
-            <span class = "navBut" id = "aboutBut" data-target = "about" onclick = "Swap(this.dataset.target)">About</span>
+            <span class = "navBut{% if active_section == 'about' %} activeBut{% endif %}" id = "aboutBut" data-target = "about" onclick = "Swap(this.dataset.target)">About</span>
         </span>
         <span class = navCon>
-            <span class = "navBut" id = "projectsBut" data-target = "projects" onclick = "Swap(this.dataset.target)">Projects</span>
+            <span class = "navBut{% if active_section == 'projects' %} activeBut{% endif %}" id = "projectsBut" data-target = "projects" onclick = "Swap(this.dataset.target)">Projects</span>
         </span>
         <span class = navCon> 
-            <span class = "navBut" id = "contactBut" data-target = "contact" onclick = "Swap(this.dataset.target)">Contact</span>
+            <span class = "navBut{% if active_section == 'contact' %} activeBut{% endif %}" id = "contactBut" data-target = "contact" onclick = "Swap(this.dataset.target)">Contact</span>
         </span>
     </nav>
     <div id = "contacts">
         <span class = "logoCon">
-            <a href  = "mailto::michaelbiggar2005@outlook.com" target = "_blank"><i class = "fas fa-envelope"></i></a>
+            <a href  = "mailto:michaelbiggar2005@outlook.com" target = "_blank"><i class = "fas fa-envelope"></i></a>
         </span>
         <span class="logoCon">
             <a href  = "https://www.linkedin.com/in/michael-biggar-287b95272/" target = "_blank"><i class = "fab fa-linkedin-in"></i></a>
@@ -45,12 +56,11 @@
             <a href  = "https://sovietspy420.itch.io/" target = "_blank"><i class = "fas fa-gamepad"></i></a>
         </span>
     </div>
-    <div id = "copyWrite">&copy 2025 Michael Biggar</div>
     <div id = "border"></div>
-    <div class = "section shown non-clipped active" id = "home">
+    <div class = "section{% if active_section == 'home' %} shown non-clipped active{% endif %}" id = "home">
         <div id = "controls-bar">
-            <button class = "smoke-but" onclick = "SmokeOpenClose()"><i class = "fa-solid fa-bars"></i></button>
-            <div class = "controls-container">
+            <button type="button" class="smoke-but" aria-label="Smoke settings" aria-controls="smoke-settings" aria-expanded="false" onclick="SmokeOpenClose()"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+            <div class="controls-container" id="smoke-settings" inert>
                 <h1 class = "intro">Smoke</h1>
                 <form id = "smokeForm">
                     <div class="form-row">
@@ -59,8 +69,8 @@
                             <input type="number" step = "0.1" min = "0" max = "10" id="diffusion" name="diffusion" placeholder="1" value = "1" required >
                         </div>
                         <div class="form-group">
-                            <label for="viscocity">Viscocity Multiplier</label>
-                            <input type="number" step = "0.1" min = "0" max = "10" id="viscocity" name="viscocity" placeholder="1" value = "1" required>
+                            <label for="viscosity">Viscosity Multiplier</label>
+                            <input type="number" step = "0.1" min = "0" max = "10" id="viscosity" name="viscosity" placeholder="1" value = "1" required>
                         </div>
                         <div class="form-group">
                             <label for="density">Density Multiplier</label>
@@ -112,7 +122,7 @@
             </div>
         </div>
    </div>
-   <div class = "section" id = "projects">
+   <div class = "section{% if active_section == 'projects' %} shown non-clipped active{% endif %}" id = "projects">
         <div class = "top"> </div>
         <div class = "middle">
             <div class = "" id = "card-expanded-container">
@@ -165,71 +175,188 @@
                         <p>Throughout the process, I deepened my understanding of server configuration, cloud infrastructure, and modern web deployment practices. This project also includes a custom contact form that uses JavaScript fetch() to post data asynchronously to the Flask backend — avoiding page reloads and improving UX.</p>
                     </div>
                 </div>
+                <div class="card-expanded project-overlay" id="human-resources" aria-labelledby="human-resources-title">
+                    <h1 class="intro" id="human-resources-title">Human Resources</h1>
+                    <button type="button" class="material-symbols-rounded card-button" aria-label="Close Human Resources details" onclick="CloseCard('human-resources')">arrow_forward</button>
+                    <div class="card-skills">
+                        <span class="tech-header">Technologies</span>
+                        <div class="badge apps">Unity</div>
+                        <div class="badge back">C#</div>
+                        <div class="badge apps">UI Toolkit</div>
+                        <div class="badge apps">Steam</div>
+                    </div>
+                    <div class="scrollable">
+                        <h3>A shorter playtest loop</h3>
+                        <p>I built a Unity UI Toolkit developer window that lets teammates load levels and change the time scale during playtesting.</p>
+                        <figure class="developer-window-screenshot">
+                            <img src="{{ url_for('static', filename='images/projects/human-resources-developer-window.png') }}" width="407" height="309" loading="lazy" alt="Human Resources Developer Window with controls for game version, target scene, mode, and day">
+                            <figcaption>The Test Setup tab lets teammates launch a specific scene, mode, and day.</figcaption>
+                        </figure>
+                        <h3>Document generation and validation</h3>
+                        <p>I built a Unity pipeline that generates applicant documents from more than 20 character attributes. Configurable validation rules let the game generate both consistent records and deliberate contradictions for players to spot.</p>
+                        <h3>Saving player progress</h3>
+                        <p>I designed a reusable JSON save system that reads and writes game state on disk and handles failures during saving and loading.</p>
+                        <h3>Demo launch</h3>
+                        <p>I worked with a seven-person team and Will Winn Games to launch the Steam Next Fest demo. I also contributed to updates and marketing that helped the game earn more than 600 wishlists.</p>
+                        <a class="project-overlay-link" href="https://store.steampowered.com/app/4814780/Human_Resources_Demo/" target="_blank" rel="noopener">Play the Human Resources demo on Steam</a>
+                    </div>
+                </div>
+                <div class="card-expanded project-overlay" id="lone-star-saloon" aria-labelledby="lone-star-saloon-title">
+                    <h1 class="intro" id="lone-star-saloon-title">The Lone Star Saloon</h1>
+                    <button type="button" class="material-symbols-rounded card-button" aria-label="Close The Lone Star Saloon details" onclick="CloseCard('lone-star-saloon')">arrow_forward</button>
+                    <div class="card-skills">
+                        <span class="tech-header">Technologies</span>
+                        <div class="badge apps">Unity</div>
+                        <div class="badge back">C#</div>
+                        <div class="badge apps">XR Interaction Toolkit</div>
+                    </div>
+                    <div class="scrollable">
+                        <h3>Shared VR and desktop interactions</h3>
+                        <p>I built a C# interaction system that routes XR Interaction Toolkit events and desktop raycasts through the same logic. Both input methods use shared behavior for hover feedback and object interactions.</p>
+                        <h3>Per-hand item handling</h3>
+                        <p>I implemented pickup, release, and input handling for each hand. Held items attach to the tracked VR controllers while preserving their world scale, and reusable hooks let individual items respond to the player's input in their own way.</p>
+                        <a class="project-overlay-link" href="https://mannixgames.itch.io/the-lone-star-saloon" target="_blank" rel="noopener">Play The Lone Star Saloon on itch.io</a>
+                    </div>
+                </div>
+                <div class="card-expanded project-overlay" id="metal-mayhem" aria-labelledby="metal-mayhem-title">
+                    <h1 class="intro" id="metal-mayhem-title">Metal Mayhem</h1>
+                    <button type="button" class="material-symbols-rounded card-button" aria-label="Close Metal Mayhem details" onclick="CloseCard('metal-mayhem')">arrow_forward</button>
+                    <div class="card-skills">
+                        <span class="tech-header">Technologies</span>
+                        <div class="badge apps">Unity</div>
+                        <div class="badge back">C#</div>
+                        <div class="badge apps">NaughtyAttributes</div>
+                    </div>
+                    <div class="scrollable">
+                        <p>Programming Coordinator and Gameplay Programmer</p>
+                        <img class="project-overlay-image" src="https://i.ytimg.com/vi/c_E51SgXY70/hqdefault.jpg" alt="First-person view of a room in Metal Mayhem">
+                        <h3>Capturing baked lighting</h3>
+                        <p>I added a NaughtyAttributes editor button that saves baked lightmaps and reflection probe textures to a ScriptableObject. Teammates can save a lighting scenario without looking up and assigning the assets by hand.</p>
+                        <h3>Saving progress across systems</h3>
+                        <p>I built a reusable Unity save system with Newtonsoft.Json and a shared C# interface for gameplay systems. It stores per-slot progress separately from global settings, restores checkpoints, and uses custom serialization for Unity types.</p>
+                        <h3>Programming coordination</h3>
+                        <p>I coordinate four programmers on a 13-person team, assign tasks on our Kanban board, and lead weekly programming meetings. I also own our programming documentation, including C# API comments, team workflows, and shared system designs.</p>
+                        <a class="project-overlay-link" href="https://mannixgames.itch.io/1" target="_blank" rel="noopener">Play Metal Mayhem on itch.io</a>
+                    </div>
+                </div>
+                <div class="card-expanded project-overlay" id="graphics-engine" aria-labelledby="graphics-engine-title">
+                    <h1 class="intro" id="graphics-engine-title">Graphics Engine</h1>
+                    <button type="button" class="material-symbols-rounded card-button" aria-label="Close Graphics Engine details" onclick="CloseCard('graphics-engine')">arrow_forward</button>
+                    <div class="card-skills">
+                        <span class="tech-header">Technologies</span>
+                        <div class="badge back">C++</div>
+                        <div class="badge apis">Direct3D 11</div>
+                        <div class="badge grap">HLSL</div>
+                        <div class="badge apps">Win32</div>
+                    </div>
+                    <div class="scrollable">
+                        <p>A custom 3D engine and renderer built from scratch.</p>
+                        <img class="project-overlay-image" src="{{ url_for('static', filename='images/projects/game-engine.png') }}" alt="3D scene rendered in the custom Direct3D 11 engine">
+                        <h3>Simulating smoke on the GPU</h3>
+                        <p>I implemented the 2D fluid solver with HLSL compute shaders, including advection, diffusion, pressure projection, and dynamic boundary conditions. The demo simulates more than 10,000 smoke cells at 60 FPS.</p>
+                        <h3>Rendering and collision detection</h3>
+                        <p>I wrote the engine's vector and matrix math, then used it for transforms and collision detection. The renderer supports texture mapping and per-pixel lighting, and the physics system uses the separating axis theorem to detect collisions in real time.</p>
+                        <a class="project-overlay-link" href="https://sovietspy420.itch.io/game-engine-demo" target="_blank" rel="noopener">View the engine demo on itch.io</a>
+                    </div>
+                </div>
             </div>
             <div class = "projects-container">
-                <h1 class = "intro">Welcome To My Portfolio</h1>
+                <h1 class = "intro">Projects</h1>
                 <div class = "main-content">
-                    <p>I've worked on a range of software projects — from puzzle platformers and 3D action games to full-stack web applications. I enjoy exploring different areas of software engineering, whether it's graphics programming, game development, or building scalable web systems. My latest and most ambitious project is a fully custom 3D game engine, built from the ground up in C++ using Direct3D 11. Along the way, I've also gained experience with tools and technologies like C#, Python, Unity, Visual Studio, Docker, Git, JavaScript, Flask, SQL, and cloud platforms, allowing me to approach challenges from both frontend and backend perspectives.</p>
                     <div class="container">
                         <div class = "swiper">
                             <div class = "slider-wrapper">
                                 <div class = "swiper-wrapper">
                                     <div class="swiper-slide card-item">
-                                        <a href = "https://store.steampowered.com/app/4814780/Human_Resources_Demo/" target = "_blank" rel = "noopener" class = "card-link">
-                                            <img src = "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4814780/9f417cccaf95f443fe4d87986b108b4562808f3f/header.jpg?t=1788534128" class = "card-image" alt="">
+                                        <a href="#human-resources" class="card-link openable" onclick="event.preventDefault(); OpenCard('human-resources')">
+                                            <img src = "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4814780/9f417cccaf95f443fe4d87986b108b4562808f3f/header.jpg?t=1788534128" class="card-image card-image-contain" alt="">
+                                            <div class = "card-heading">
+                                                <span class = "material-symbols-rounded card-button" aria-hidden="true">arrow_forward</span>
+                                                <h2 class="card-title">
+                                                    Human Resources
+                                                </h2>
+                                            </div>
+                                            <p class="card-description">You work in Human Resources. In this dystopian document thriller, use your terminal to scrutinize records and expose human-like AI. Spot contradictions to detect the impostors. Efficiency is mandatory. Failure is unforgivable.</p>
                                             <div class = "card-skills">
                                                 <div class = "badge back">C#</div>
                                                 <div class = "badge apps">Unity</div>
+                                                <div class = "badge apps">UI Toolkit</div>
                                                 <div class = "badge algo">Document Generation</div>
                                                 <div class = "badge algo">Save Systems</div>
                                                 <div class = "badge apps">Steam</div>
                                             </div>
-                                            <div class = "card-bottom">
-                                                <span class = "material-symbols-rounded card-button">arrow_forward</span>
-                                                <div class = "card-title">
-                                                    Human Resources
-                                                </div>
-                                            </div>
                                         </a>
                                     </div>
                                     <div class="swiper-slide card-item">
-                                        <a href = "https://mannixgames.itch.io/the-lone-star-saloon" target = "_blank" rel = "noopener" class = "card-link">
+                                        <a href="#lone-star-saloon" class="card-link openable" onclick="event.preventDefault(); OpenCard('lone-star-saloon')">
                                             <img src = "https://i.ytimg.com/vi/GT2g43490lQ/hqdefault.jpg" class = "card-image" alt="">
+                                            <div class = "card-heading">
+                                                <span class = "material-symbols-rounded card-button" aria-hidden="true">arrow_forward</span>
+                                                <h2 class="card-title">
+                                                    The Lone Star Saloon
+                                                </h2>
+                                            </div>
+                                            <p class="card-description">The Lone Star Saloon closes for nothing, not even an alien invasion. Stock up and buy perks in the morning, serve patrons during the day, and fend off aliens while keeping the saloon running. When the last customer leaves, the biggest attack begins.</p>
                                             <div class = "card-skills">
                                                 <div class = "badge back">C#</div>
                                                 <div class = "badge apps">Unity</div>
                                                 <div class = "badge apps">XR Interaction Toolkit</div>
                                                 <div class = "badge algo">VR &amp; Desktop Interaction</div>
                                             </div>
-                                            <div class = "card-bottom">
-                                                <span class = "material-symbols-rounded card-button">arrow_forward</span>
-                                                <div class = "card-title">
-                                                    The Lone Star Saloon
-                                                </div>
+                                        </a>
+                                    </div>
+                                    <div class="swiper-slide card-item">
+                                        <a href="#metal-mayhem" class="card-link openable" onclick="event.preventDefault(); OpenCard('metal-mayhem')">
+                                            <img src = "https://i.ytimg.com/vi/c_E51SgXY70/hqdefault.jpg" class = "card-image" alt="">
+                                            <div class = "card-heading">
+                                                <span class = "material-symbols-rounded card-button" aria-hidden="true">arrow_forward</span>
+                                                <h2 class="card-title">
+                                                    Metal Mayhem
+                                                </h2>
+                                            </div>
+                                            <p class="card-description">Wake up as a robot in a derelict facility in this first-person Metroidvania focused on melee combat. Fight hostile machines, unlock abilities and items to navigate a maze of labs and factories, and uncover what happened there.</p>
+                                            <div class = "card-skills">
+                                                <div class = "badge back">C#</div>
+                                                <div class = "badge apps">Unity</div>
+                                                <div class = "badge apps">NaughtyAttributes</div>
+                                                <div class = "badge algo">Editor Tooling</div>
+                                                <div class = "badge algo">Save Systems</div>
                                             </div>
                                         </a>
                                     </div>
                                     <div class="swiper-slide card-item">
-                                        <a href = "https://mannixgames.itch.io/1" target = "_blank" rel = "noopener" class = "card-link">
-                                            <img src = "https://i.ytimg.com/vi/c_E51SgXY70/hqdefault.jpg" class = "card-image" alt="">
-                                            <div class = "card-skills">
-                                                <div class = "badge back">C#</div>
-                                                <div class = "badge apps">Unity</div>
-                                                <div class = "badge apps">UI Toolkit</div>
-                                                <div class = "badge algo">Editor Tooling</div>
-                                                <div class = "badge algo">Save Systems</div>
+                                        <a href="#graphics-engine" class="card-link openable" onclick="event.preventDefault(); OpenCard('graphics-engine')">
+                                            <img src = "{{ url_for('static', filename='images/projects/game-engine.png') }}" class = "card-image" alt="Screenshot of custom 3D graphics engine showing rendered 3D models with advanced lighting and texturing">
+                                            <div class = "card-heading">
+                                                <span class = "material-symbols-rounded card-button" aria-hidden="true">arrow_forward</span>
+                                                <h2 class="card-title">
+                                                    Graphics Engine
+                                                </h2>
                                             </div>
-                                            <div class = "card-bottom">
-                                                <span class = "material-symbols-rounded card-button">arrow_forward</span>
-                                                <div class = "card-title">
-                                                    Metal Mayhem
-                                                </div>
+                                            <p class="card-description">Built a 3D engine from scratch with C++, Win32, and Direct3D 11. It includes real-time collision detection, per-pixel lighting, and a compute-shader smoke simulation that runs more than 10,000 cells at 60 FPS.</p>
+                                            <div class = "card-skills">
+                                                <div class = "badge back">C++</div>
+                                                <div class = "badge grap">HLSL</div>
+                                                <div class = "badge apis">D3D11</div>
+                                                <div class = "badge apps">Win32</div>
+                                                <div class = "badge grap">Compute Shaders</div>
+                                                <div class = "badge grap">Texturing</div>
+                                                <div class = "badge algo">Matrices</div>
+                                                <div class = "badge algo">Physics</div>
+                                                <div class = "badge grap">Lighting</div>
                                             </div>
                                         </a>
                                     </div>
                                     <div class="swiper-slide card-item">
                                         <a class = "card-link openable" name = "store-backend" onclick = "OpenCard(name)">
                                             <img src = "{{ url_for('static', filename='images/projects/backend-product-manager.png') }}" class = "card-image" alt="Screenshot of Store Backend project showing a product management interface with database tables and API endpoints">
+                                            <div class = "card-heading">
+                                                <span class = "material-symbols-rounded card-button" aria-hidden="true">arrow_forward</span>
+                                                <h2 class="card-title">
+                                                    Store Backend
+                                                </h2>
+                                            </div>
+                                            <p class="card-description">Built five Flask microservices for a store backend. Docker Compose runs the services together, and role-based access controls which operations users can perform.</p>
                                             <div class = "card-skills">
                                                 <div class = "badge apis">Flask</div>
                                                 <div class = "badge back">Python</div>
@@ -238,18 +365,19 @@
                                                 <div class = "badge algo">Hashing</div>
                                                 <div class = "badge back">SQL</div>
                                             </div>
-                                            <div class = "card-bottom">
-                                                <span class = "material-symbols-rounded card-button">arrow_forward</span>
-                                                <div class = "card-title">
-                                                    Store Backend
-                                                </div>
-                                            </div>
                                             
                                         </a>
                                     </div>
                                     <div class="swiper-slide card-item">
                                         <a class = "card-link openable" name = "portfolio" onclick = "OpenCard(name)">
                                             <img src = "{{ url_for('static', filename='images/projects/Portfolio.png') }}" class = "card-image" alt="Screenshot of this portfolio website showing the home page with navigation and project cards">
+                                            <div class = "card-heading">
+                                                <span class = "material-symbols-rounded card-button" aria-hidden="true">arrow_forward</span>
+                                                <h2 class="card-title">
+                                                    Portfolio
+                                                </h2>
+                                            </div>
+                                            <p class="card-description">Built and deployed this Flask portfolio, including the interactive Three.js smoke simulation on the home page. The site also includes a contact form that submits asynchronously.</p>
                                             <div class = "card-skills">
                                                 <div class = "badge apis">Flask</div>
                                                 <div class = "badge back">Python</div>
@@ -262,18 +390,19 @@
                                                 <div class = "badge apis">Gunicorn</div>
                                                 <div class = "badge apps">Github</div>
                                             </div>
-                                            <div class = "card-bottom">
-                                                <span class = "material-symbols-rounded card-button">arrow_forward</span>
-                                                <div class = "card-title">
-                                                    Portfolio
-                                                </div>
-                                            </div>
                                             
                                         </a>
                                     </div>
                                     <div class="swiper-slide card-item">
                                         <a href = "https://sovietspy420.itch.io/portal-rush" target = "_blank" class = "card-link">
                                             <img src = "{{ url_for('static', filename='images/projects/portal_rush.png') }}"class = "card-image" alt="Screenshot of Portal Rush game showing a 3D puzzle platformer with portal mechanics and colorful graphics">
+                                            <div class = "card-heading">
+                                                <span class = "material-symbols-rounded card-button" aria-hidden="true">arrow_forward</span>
+                                                <h2 class="card-title">
+                                                    Portal Rush
+                                                </h2>
+                                            </div>
+                                            <p class="card-description">A Unity puzzle platformer built around portals and physics. Its challenges use spatial puzzles, with HLSL effects and textures supporting the game’s visual presentation.</p>
                                             <div class = "card-skills">
                                                 <div class = "badge back">C#</div>
                                                 <div class = "badge apps">Unity</div>
@@ -282,71 +411,45 @@
                                                 <div class = "badge grap">VFX</div>
                                                 <div class = "badge grap">Textures</div>
                                             </div>
-                                            <div class = "card-bottom">
-                                                <span class = "material-symbols-rounded card-button">arrow_forward</span>
-                                                <div class = "card-title">
-                                                    Portal Rush
-                                                </div>
-                                            </div>
                                             
                                         </a>
                                     </div>
                                     <div class="swiper-slide card-item">
                                         <a href = "https://sovietspy420.itch.io/escape-velocity" target = "_blank" class = "card-link">
                                             <img src = "{{ url_for('static', filename='images/projects/escape_velocity.png') }}" class = "card-image" alt="Screenshot of Escape Velocity game showing a space-themed action game with particle effects and dynamic lighting">
+                                            <div class = "card-heading">
+                                                <span class = "material-symbols-rounded card-button" aria-hidden="true">arrow_forward</span>
+                                                <h2 class="card-title">
+                                                    Escape Velocity
+                                                </h2>
+                                            </div>
+                                            <p class="card-description">A space-themed Unity action game that uses particle effects and animation to communicate what’s happening during play.</p>
                                             <div class = "card-skills">
                                                 <div class = "badge back">C#</div>
                                                 <div class = "badge apps">Unity</div>
-                                                <div class = "badge grap">Paticle Systems</div>
+                                                <div class = "badge grap">Particle Systems</div>
                                                 <div class = "badge conc">Animations</div>
                                                 <div class = "badge algo">Systems</div>
                                                 <div class = "badge algo">Gameplay</div>
-                                            </div>
-                                            <div class = "card-bottom">
-                                                <span class = "material-symbols-rounded card-button">arrow_forward</span>
-                                                <div class = "card-title">
-                                                    Escape Velocity
-                                                </div>
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div class="swiper-slide card-item">
-                                        <a href = "https://sovietspy420.itch.io/game-engine-demo" target = "_blank" class = "card-link">
-                                            <img src = "{{ url_for('static', filename='images/projects/game-engine.png') }}" class = "card-image" alt="Screenshot of custom 3D graphics engine showing rendered 3D models with advanced lighting and texturing">
-                                            <div class = "card-skills">
-                                                <div class = "badge back">C++</div>
-                                                <div class = "badge grap">HLSL</div>
-                                                <div class = "badge apis">D3D11</div>
-                                                <div class = "badge apps">Win32</div>
-                                                <div class = "badge grap">Compute Shaders</div>
-                                                <div class = "badge grap">Texturing</div>
-                                                <div class = "badge algo">Matricies</div>
-                                                <div class = "badge algo">Physics</div>
-                                                <div class = "badge grap">Lighting</div>
-                                            </div>
-                                            <div class = "card-bottom">
-                                                <span class = "material-symbols-rounded card-button">arrow_forward</span>
-                                                <div class = "card-title">
-                                                    Graphics Engine
-                                                </div>
                                             </div>
                                         </a>
                                     </div>
                                     <div class="swiper-slide card-item">
                                         <a href = "https://sovietspy420.itch.io/spartasoft-studio-prototype-dash-clash"target = "_blank" class = "card-link">
                                             <img src = "{{ url_for('static', filename='images/projects/dash-clash.png') }}" class = "card-image" alt="Screenshot of Dash Clash game showing a multiplayer action game with character sprites and combat mechanics">
+                                            <div class = "card-heading">
+                                                <span class = "material-symbols-rounded card-button" aria-hidden="true">arrow_forward</span>
+                                                <h2 class="card-title">
+                                                    Dash Clash
+                                                </h2>
+                                            </div>
+                                            <p class="card-description">A Unity multiplayer action prototype that combines character combat with networked gameplay. Built as part of Spartasoft Studio.</p>
                                             <div class = "card-skills">
                                                 <div class = "badge back">C#</div>
                                                 <div class = "badge apps">Unity</div>
                                                 <div class = "badge algo">Gameplay</div>
                                                 <div class = "badge conc">Networking</div>
                                                 <div class = "badge algo">Systems</div>
-                                            </div>
-                                            <div class = "card-bottom">
-                                                <span class = "material-symbols-rounded card-button">arrow_forward</span>
-                                                <div class = "card-title">
-                                                    Dash Clash
-                                                </div>
                                             </div>
                                         </a>
                                     </div>
@@ -362,7 +465,7 @@
         </div>
         <div class = "bottom"></div>
    </div>
-    <div class = "section" id = "about">
+    <div class = "section{% if active_section == 'about' %} shown non-clipped active{% endif %}" id = "about">
         <div class = "top"></div>
         <div class = "middle">
             <h1 class = "intro">About Me</h1>
@@ -373,7 +476,7 @@
                 <div class = "main-content">
                     <div class = "desktop">
                         <h1 class = "name">Michael T. Biggar</h1>
-                        <h2>Software Engineer</h2>
+                        <h2>Software Developer</h2>
                     </div>
                     <div class = "mobile">
                         <div class = "headshot-holder">
@@ -381,45 +484,27 @@
                         </div>
                         <div class = "introHolder">
                             <h1 class = "name">Michael T. Biggar</h1>
-                            <h2>Software Engineer</h2>
+                            <h2>Software Developer</h2>
                         </div>
                     </div>
-                    <p>Hey! I'm Michael Biggar — a computer science student at MSU and all-around tech enthusiast who loves building interactive experiences, whether that's crafting a game mechanic or spinning up a web app.</p>
-                    <p>I've spent time working with all kinds of tools and languages like C++, Python, Java, SQL, HTML/CSS, and even Bash, and I use Git pretty much every day.</p>
-                    <p>I've dived into graphics programming with Direct3D 11, built games in Unity, and worked on full-stack web development using Flask, JavaScript, and Google Cloud.</p>
-                    <p>I really enjoy problem-solving — whether it's putting together a rendering pipeline or building out a backend that actually scales.</p>
-                    <p>Outside of coding, I like staying active (I used to wrestle competitively), hanging out with my fraternity brothers at Triangle, and playing or making games in my free time.</p>
-                    <p>I'm always experimenting with new ideas and projects — just trying to learn as much as I can and have fun with it along the way.</p>
-                    <a href = "{{ url_for('static', filename='images/VmockResume.pdf') }}" class = "resume" download> Download Resume</a>
+                    <p>I'm a computer science senior at Michigan State. I focus on graphics and multimedia, and I'm also working toward a minor in game design.</p>
+                    <p>At Auto-Owners Insurance, I work on Java services and help modernize internal web applications. On my Unity capstone, Metal Mayhem, I coordinate the programming team and build tools for playtesting and development.</p>
+                    <p>I like building things I can see and interact with. The smoke on this site's home page is one example. You can also find my C++ graphics engine and the games I've worked on in Projects.</p>
+                    <a href = "{{ url_for('static', filename='images/Resume-9-15-2026.pdf') }}" class = "resume" download> Download Resume</a>
                 </div>
             </div>
             <div class="stats-section">
                 <div class="stat-card">
                     <h3>My Journey</h3>
-                    <div class="stat-item">
-                        <div class="stat-icon">💼</div>
-                        <div class="stat-label">Years Experience</div>
-                        <div class="stat-value">3+</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-icon">💻</div>
-                        <div class="stat-label">Projects</div>
-                        <div class="stat-value">30+</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-icon">📑</div>
-                        <div class="stat-label">MSU</div>
-                        <div class="stat-value">4.0</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-icon">📘</div>
-                        <div class="stat-label">Hudsonville</div>
-                        <div class="stat-value">4.08</div>
-                    </div>
-                    
+                    <ul class="journey-list">
+                        <li class="stat-item"><span class="stat-label"><strong>Metal Mayhem</strong><br>Started leading the programming team on my Unity capstone.</span><time datetime="2026-09">Sep 2026</time></li>
+                        <li class="stat-item"><span class="stat-label"><strong>Human Resources</strong><br>Helped launch the demo at Steam Next Fest.</span><time datetime="2026-06">Jun 2026</time></li>
+                        <li class="stat-item"><span class="stat-label"><strong>Auto-Owners Insurance</strong><br>During my software development internship, I reduced median latency by 71% across more than 20,000 weekly calls.</span><time datetime="2026-05">May 2026</time></li>
+                        <li class="stat-item"><span class="stat-label"><strong>Michigan State University</strong><br>Computer science, with a game design minor.</span><time datetime="2027-05">May 2027<br>expected</time></li>
+                    </ul>
                 </div>
 
-                <div class="stat-card">
+                <div class="stat-card skills-card">
                     <h3>My Skills</h3>
                     <div class="skills-grid">
                         <div class="skill-item">
@@ -478,45 +563,20 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="stat-card">
-                    <h3>My Interests</h3>
-                    <div class="interests-grid">
-                        <div class="interest-item">
-                            <div class="interest-icon">🎵</div>
-                            <span>Music</span>
-                        </div>
-                        <div class="interest-item">
-                            <div class="interest-icon">🎮</div>
-                            <span>Games</span>
-                        </div>
-                        <div class="interest-item">
-                            <div class="interest-icon">💪</div>
-                            <span>Exercising</span>
-                        </div>
-                        <div class="interest-item">
-                            <div class="interest-icon">
-                                <img src = "{{ url_for('static', filename='images/mango.jpg') }}" alt="Close-up photo of a cat named Mango with orange fur">
-                            </div>
-                            <span>Cats</span>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
         <div class = "bottom"></div>
     </div>
-    <div class = "section" id = "contact">
+    <div class = "section{% if active_section == 'contact' %} shown non-clipped active{% endif %}" id = "contact">
         <div class = "top"></div>
         <div class = "middle">
             <h1 class = "intro">Contact</h1>
             <div class="contact-content">
                 <div class="contact-info">
-                    <h2>Get In Touch</h2>
-                    <p>I'm always open to connecting with others — whether it's to discuss sofware development, graphics programming, or new creative ideas.
-                    <p>If you'd like to get in touch, feel free to send me a message. I'd love to hear from you!</p>
+                    <h2>Get in touch</h2>
+                    <p>Have a question about one of my projects or want to talk about a role? Email me directly or leave a message here.</p>
                     <div class="contact-item">
-                        <div class="contact-icon">📧</div>
+                        <div class="contact-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></div>
                         <div class="contact-details">
                             <h3>Email</h3>
                             <p><a href="mailto:michaelbiggar2005@outlook.com">michaelbiggar2005@outlook.com</a></p>
@@ -524,52 +584,53 @@
                     </div>
 
                     <div class="contact-item">
-                        <div class="contact-icon">📱</div>
+                        <div class="contact-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></div>
                         <div class="contact-details">
                             <h3>Phone</h3>
-                            <p><a href="tel:+6162165383">+1 (616) 216-5383</a></p>
+                            <p><a href="tel:+16162165383">+1 (616) 216-5383</a></p>
                         </div>
                     </div>
 
                     <div class="contact-item">
-                        <div class="contact-icon">📍</div>
+                        <div class="contact-icon" aria-hidden="true"><i class="fa-brands fa-linkedin-in"></i></div>
+                        <div class="contact-details">
+                            <h3>LinkedIn</h3>
+                            <p><a href="https://www.linkedin.com/in/michael-biggar-287b95272/" target="_blank" rel="noopener">View my LinkedIn profile</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon" aria-hidden="true"><i class="fa-solid fa-map-marker-alt"></i></div>
                         <div class="contact-details">
                             <h3>Location</h3>
-                            <p>Hudsonville, MI, USA</p>
+                            <p>East Lansing, MI, USA</p>
                         </div>
                     </div>
 
-                    <div class="contact-item">
-                        <div class="contact-icon">⏰</div>
-                        <div class="contact-details">
-                            <h3>Response Time</h3>
-                            <p>Within 24 hours</p>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="contact-form">
-                    <h2>Send Message</h2>
+                    <h2>Send a message</h2>
                     <form id = "myForm">
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="firstName">First Name</label>
-                                <input type="text" id="firstName" name="firstName" placeholder="John" required>
+                                <input type="text" id="firstName" name="firstName" maxlength="80" placeholder="John" required>
                             </div>
                             <div class="form-group">
                                 <label for="lastName">Last Name</label>
-                                <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+                                <input type="text" id="lastName" name="lastName" maxlength="80" placeholder="Doe" required>
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="email">Email Address</label>
-                                <input type="email" id="email" name="email" placeholder="john.doe@example.com" required>
+                                <input type="email" id="email" name="email" maxlength="254" placeholder="john.doe@example.com" required>
                             </div>
                             <div class="form-group">
                                 <label for="phone">Phone Number</label>
-                                <input type="tel" id="phone" name="phone" placeholder="+1 (234) 567-8900">
+                                <input type="tel" id="phone" name="phone" maxlength="40" placeholder="+1 (234) 567-8900">
                             </div>
                         </div>
 
@@ -586,10 +647,10 @@
                         </div>
                         <div class="form-group">
                             <label for="message">Message</label>
-                            <textarea id="message" name="message" placeholder="Ask me anything!" required></textarea>
+                            <textarea id="message" name="message" maxlength="5000" required></textarea>
                         </div>
 
-                        <button type="submit" class="submit-btn">Send Message</button>
+                        <button type="submit" class="submit-btn">Send message</button>
                     </form>
                 </div>
             </div>

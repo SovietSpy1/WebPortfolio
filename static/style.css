@@ -1,4 +1,4 @@
-﻿/*============== CSS VARIABLES ===============*/
+/*============== CSS VARIABLES ===============*/
 :root{
     --border-size: 5%;
     --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
@@ -184,7 +184,7 @@ canvas{
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
-    align-items: flex-start;
+    align-items: center;
     position: fixed;
     bottom: 0%;
     left: 0%;
@@ -197,12 +197,13 @@ canvas{
 }
 
 #contacts .logoCon{
-    padding-top: 5px;
     margin: 0px 20px;
 }
 
 #contacts a{
-    display: block;
+    display: flex;
+    align-items: center;
+    line-height: 1;
     flex: 1;
     text-decoration: none;
     color: rgb(var(--unselected-color));
@@ -225,21 +226,6 @@ canvas{
 #contacts i:hover{
     color: rgb(var(--base-color));
     text-shadow: 0px 0px 10px rgb(var(--base-color));
-}
-/* =============== COPYWRITE STYLES =================*/
-#copyWrite{
-    display: block;
-    position: fixed;
-    bottom: 0;
-    padding: auto;
-    z-index: 5;
-    font-weight: 500;
-    font-style: bold;
-    color: rgb(var(--accent-color));
-    text-align: center;
-    width: 100%;
-    user-select: none;
-    pointer-events: none;
 }
 /* =============== BORDER STYLES =================*/
 #border{
@@ -297,7 +283,7 @@ canvas{
     position: absolute;
     top: 60px;
     left: calc(100% + 10px);
-    background:rgb(var(--accent-color), 0.2);
+    background: rgb(var(--accent-color), 0.2);
     backdrop-filter: blur(10px);
     border-radius: 10px;
     border: 0px;
@@ -529,10 +515,18 @@ canvas{
     pointer-events: auto;
 }
 
+#projects .card-item{
+    height: auto;
+    align-items: stretch;
+}
+
 #projects .card-link{
-    display: block;
-    width: 400px;
-    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    padding: clamp(14px, 1.4vw, 24px);
+    text-align: left;
     border-radius: 12px;
     border: 2px solid transparent;
     background-color: rgb(var(--project-card-color));
@@ -554,6 +548,17 @@ canvas{
     object-fit: cover;
 }
 
+#projects .card-image-contain{
+    object-fit: contain;
+}
+
+#projects .card-item .card-description{
+    margin: 12px 0 20px;
+    color: rgb(var(--base-color));
+    font-size: clamp(1rem, 0.8rem + 0.4vw, 1.2rem);
+    line-height: 1.5;
+}
+
 #projects .card-item .card-skills{
     display: flex;
     flex-direction: row;
@@ -561,30 +566,39 @@ canvas{
     justify-content: flex-start;
     align-items: flex-start;
     align-content: flex-start;
-    height: 100px;
-    margin: 10px 0 10px;
-    gap: 2px;
-    overflow-y: scroll;
+    margin-top: auto;
+    gap: 6px;
+    font-size: 0.875rem;
 }
 
 #projects .card-skills .badge{
     display: inline-block;
     width: fit-content;
-    padding: 8px 16px;
+    padding: 6px 12px;
     border-radius: 50px;
-    white-space: nowrap;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     font-weight: 500;
     color: rgb(var(--base-color));
 }
 
 #projects .card-item .card-title{
-    font-size: 1.2em;
-    font-weight: 600;
+    font-size: clamp(1.3rem, 1rem + 0.65vw, 1.75rem);
+    line-height: 1.2;
+    font-weight: 700;
     color: rgb(var(--base-color));
 }
 
+#projects .card-item .card-heading{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    margin-top: 16px;
+}
+
 #projects .card-item .card-button{
-    position: absolute;
+    flex-shrink: 0;
     width: 35px;
     height: 35px;
     display: flex;
@@ -602,31 +616,48 @@ canvas{
     color: rgb(var(--base-color));
 }
 
+@media (min-width: 1024px){
+    #projects .card-link{
+        min-height: min(700px, calc(100dvh - 290px));
+    }
+}
+
 .slider-wrapper{
-    margin: 20px 50px 55px;
+    margin: 12px 36px 48px;
     padding: 10px 10px 10px 10px;
     overflow: hidden;
+}
+
+/* Keep cards sized even if the carousel script does not load. */
+#projects .slider-wrapper:not(.swiper-initialized) .swiper-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 30px;
+}
+
+#projects .slider-wrapper:not(.swiper-initialized) .swiper-slide-button {
+    display: none;
 }
 
 .slider-wrapper .swiper-pagination-bullet{
     width: 15px;
     height: 15px;
     border-radius: 50%;
-    background-color: rgb(var(--project-ui));
+    background-color: rgba(var(--base-color), 0.75);
     transition: background-color 2s ease;
 }
 
 .slider-wrapper .swiper-pagination-bullet:hover{
-    background-color: rgb(var(--project-ui));
+    background-color: rgba(var(--base-color), 0.75);
 }
 
 .slider-wrapper .swiper-slide-button{
     margin-top: -50px;
-    color: rgb(var(--project-ui));
+    color: rgba(var(--base-color), 0.75);
 }
 
 .slider-wrapper .swiper-slide-button:hover{
-    color: rgb(var(--project-ui));
+    color: rgba(var(--base-color), 0.75);
     text-shadow: 0px 0px 10px rgb(var(--project-ui));
 }
 
@@ -717,7 +748,7 @@ canvas{
 
 #about .stats-section {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
     gap: 40px;
     margin-top: 60px;
@@ -759,17 +790,26 @@ canvas{
     margin-bottom: 0;
 }
 
-#about .stat-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    margin-right: 10px;
-    border-radius: 4px;
-    border: 1px solid rgb(var(--accent-color));
-    background: rgba(var(--accent-color), 0.3);
-    font-size: 14px;
+#about .journey-list {
+    list-style: none;
+    padding: 0;
+}
+
+#about .journey-list .stat-item {
+    align-items: baseline;
+    gap: 12px;
+    line-height: 1.4;
+}
+
+#about .journey-list .stat-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#about .journey-list time {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    text-align: right;
 }
 
 #about .stat-label {
@@ -778,74 +818,52 @@ canvas{
     color: rgb(var(--base-color));
 }
 
-#about .stat-value {
-    font-weight: 600;
-    color: rgb(var(--base-color));
+#about .skills-card {
+    display: flex;
+    flex-direction: column;
 }
 
 #about .skills-grid{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    justify-content: center;
-}
-
-#about .interests-grid {
+    --skill-gap: 10px;
+    --skill-columns: 5;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 15px;
-}
-
-#about .interest-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 15px;
-    border-radius: 8px;
-    border: 1px solid rgb(var(--accent-color));
-    background: rgba(var(--accent-color), 0.1);
-}
-
-#about .interest-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 3px;
-    font-size: 1.5em;
-}
-
-#about .interest-icon img{
+    gap: var(--skill-gap);
     width: 100%;
-    height: 100%;
-    border-radius: 3px;
-    object-fit: cover;
+    max-width: 400px;
+    margin: auto;
 }
 
 #about .skill-item{
-    display: flex;
-    align-items: center;
-    padding: 5px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 calc((100% - (var(--skill-columns) - 1) * var(--skill-gap)) / var(--skill-columns));
+    aspect-ratio: 1;
+    min-width: 0;
+    container-type: inline-size;
     border-radius: 8px;
     border: 1px solid rgb(var(--accent-color));
     background: rgba(var(--accent-color), 0.1);
 }
 
 #about .skill-icon {
-    display: flex;
-    align-items: bottom;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     width: 100%;
     height: 100%;
-    border-radius: 3px;
-    font-size: 2em;
+    font-size: clamp(1.25rem, 55cqi, 2.5rem);
+    line-height: 1;
 }
 
 #about .skill-icon.text{
-    align-items: center;
-    font-size: 1em;
+    font-size: clamp(0.7rem, 24cqi, 1.125rem);
+}
+
+@media (max-width: 480px){
+    #about .skills-grid{
+        --skill-columns: 4;
+    }
 }
 
 #about .mobile{
@@ -863,7 +881,6 @@ canvas{
     padding: 40px;
     border-radius: 20px;
     border: 1px solid rgb(var(--accent-color));
-    height: fit-content;
     background: rgb(var(--project-card-color));
 }
 
@@ -894,6 +911,7 @@ canvas{
 
 #contact .contact-icon {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     width: 50px;
@@ -902,6 +920,10 @@ canvas{
     border-radius: 12px;
     background-color: rgb(var(--accent-color));
     font-size: 20px;
+}
+
+#contact .contact-icon i {
+    font-size: inherit;
 }
 
 #contact .contact-details h3 {
@@ -1042,12 +1064,36 @@ canvas{
         justify-content: flex-end;
     }
     
-    #projects .slider-wrapper{
-        margin: 0px 10px 15px;
+    #projects .projects-container > .intro{
+        font-size: clamp(1.75rem, 7vw, 2.25rem);
+        margin-bottom: 8px;
     }
-    
+
+    #projects .card-image{
+        aspect-ratio: 16/9;
+    }
+
+    #projects .card-item .card-description{
+        margin-bottom: 14px;
+    }
+
+    #projects .slider-wrapper{
+        margin: 0 20px 36px;
+        padding: 6px;
+    }
+
     #projects .slider-wrapper .swiper-slide-button{
-        display: none;
+        width: 24px;
+        margin-top: -22px;
+        --swiper-navigation-size: 18px;
+    }
+
+    #projects .swiper-button-prev{
+        left: 0;
+    }
+
+    #projects .swiper-button-next{
+        right: 0;
     }
     
     #about .a-m{
@@ -1077,22 +1123,13 @@ canvas{
     }
     
     #about .stats-section {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 20px;
         margin-top: 30px;
     }
 
     #about .stat-card {
         padding: 20px;
-    }
-    
-    #about .interests-grid {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    #about .interest-item {
-        width: 100%;
     }
     
     #contact .contact-content {
@@ -1130,4 +1167,46 @@ canvas{
         height: 45px;
         font-size: 18px;
     }
+}
+
+#projects .project-overlay {
+    width: calc(100% - 32px);
+    padding-bottom: 62px;
+    cursor: default;
+}
+
+#projects .project-overlay .card-button,
+#projects .project-overlay .project-overlay-link {
+    pointer-events: auto;
+}
+
+#projects .project-overlay-image {
+    display: block;
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+#projects .project-overlay-link {
+    color: rgb(var(--base-color));
+    font-weight: 600;
+}
+
+#projects .developer-window-screenshot {
+    width: fit-content;
+    max-width: 100%;
+    margin: 4px auto 8px;
+}
+
+#projects .developer-window-screenshot img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+#projects .developer-window-screenshot figcaption {
+    margin-top: 8px;
+    font-size: 0.9rem;
 }

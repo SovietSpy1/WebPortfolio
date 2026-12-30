@@ -159,7 +159,7 @@ function initializeVariables() {
         body = getElementSafely("body");
         border = getElementSafely("border");
         projectsPage = getElementSafely("projects");
-        activePage = getElementSafely("home");
+        activePage = document.querySelector(".section.active");
         cardWindow = getElementSafely("card-expanded-container");
         typewriter = getElementSafely("typewriter");
 
@@ -386,6 +386,13 @@ function Swap(targetId) {
                     smokeIsVisible = false;
                 }
                 inAnim = false;
+                const url = new URL(window.location.href);
+                if (targetId === "home") {
+                    url.searchParams.delete("section");
+                } else {
+                    url.searchParams.set("section", targetId);
+                }
+                window.history.replaceState(window.history.state, "", url);
             } catch (error) {
                 console.error('Error completing swap animation:', error);
                 inAnim = false;
@@ -572,20 +579,17 @@ function initializeFormHandling() {
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(data),
                 })
-                .then(response => {
+                .then(async response => {
+                    const result = await response.json().catch(() => ({}));
                     if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
+                        throw new Error(result.error || "Error sending message. Please try again.");
                     }
-                    return response.json();
-                })
-                .then(response => {
-                    console.log('Server response:', response);
                     alert('Message sent successfully!');
                     form.reset();
                 })
                 .catch(error => {
                     console.error('Error sending form:', error);
-                    alert('Error sending message. Please try again.');
+                    alert(error.message);
                 });
 
             } catch (error) {
@@ -1020,7 +1024,7 @@ function initializeSmokeFormHandling() {
                 const formData = new FormData(this);
                 const data = Object.fromEntries(formData.entries());
                 // Validate required fields
-                const requiredFields = ['diffusion', 'viscocity', 'density', 'radius', 'input', 'source', 'velocity'];
+                const requiredFields = ['diffusion', 'viscosity', 'density', 'radius', 'input', 'source', 'velocity'];
                 const missingFields = requiredFields.filter(field => !data[field] || data[field].trim() === '');
                 
                 if (missingFields.length > 0) {
@@ -1030,7 +1034,7 @@ function initializeSmokeFormHandling() {
                 }
 
                 diff = parseFloat(data.diffusion) * 0.001;
-                visc = parseFloat(data.viscocity) * 0.0001;
+                visc = parseFloat(data.viscosity) * 0.0001;
                 darkAmp = parseFloat(data.density) * 10;
                 radius = parseFloat(data.radius) * 0.1;
                 velMag = parseFloat(data.velocity) * 20;
@@ -1072,6 +1076,8 @@ function SmokeOpenClose(){
             safeAddClass(smokeOptHolder, "shown-controls");
         }
         open = !open;
+        document.querySelector(".smoke-but").setAttribute("aria-expanded", String(open));
+        document.getElementById("smoke-settings").inert = !open;
     }
     catch(error){
         console.error("Error opening/closing smoke controls, ", error);
@@ -1110,6 +1116,7 @@ document.addEventListener('DOMContentLoaded', function() {
         initializeSwiper();
         initializeTypewriter();
         initializeFormHandling();
+        smokeIsVisible = activePage?.id === "home";
         initializeSmokeSim();
         initializeSmokeFormHandling();
         console.log('Application initialized successfully');
